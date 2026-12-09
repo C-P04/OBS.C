@@ -3,16 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A calm, simple space for your next big idea.">
-    <title>Good Things — Make room for what matters</title>
+    <meta name="description" content="Connect OBS to your TikTok LIVE account with OBS.C. Set up your profile and RTMP stream destination in one focused workflow.">
+    <meta name="theme-color" content="#111310">
+    <title>OBS.C — Take your OBS stream to TikTok LIVE</title>
     <style>
       :root {
-        color-scheme: light;
-        --ink: #1d2925;
-        --muted: #65726c;
-        --paper: #f7f8f3;
-        --green: #245c48;
-        --lime: #d7ed9a;
+        color-scheme: dark;
+        --bg: #111310;
+        --panel: #1a1d19;
+        --panel-2: #20231f;
+        --ink: #f4f4ef;
+        --muted: #a4aaa0;
+        --line: #343832;
+        --lime: #d3ff72;
+        --pink: #ff6b8a;
+        --cyan: #62e5db;
       }
 
       * {
@@ -21,11 +26,12 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 88px;
       }
 
       body {
         margin: 0;
-        background: var(--paper);
+        background: var(--bg);
         color: var(--ink);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         line-height: 1.6;
@@ -36,49 +42,68 @@
         text-decoration: none;
       }
 
+      a:hover {
+        color: var(--lime);
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--lime);
+        outline-offset: 4px;
+      }
+
       .wrap {
         width: min(1120px, calc(100% - 48px));
         margin: 0 auto;
       }
 
-      header {
+      .site-header {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        border-bottom: 1px solid rgb(255 255 255 / 8%);
+        background: rgb(17 19 16 / 90%);
+        backdrop-filter: blur(14px);
+      }
+
+      .header-inner {
         display: flex;
+        min-height: 76px;
         align-items: center;
         justify-content: space-between;
-        padding: 26px 0;
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        font-size: 1.1rem;
-        font-weight: 750;
-        letter-spacing: -0.04em;
+        gap: 11px;
+        font-size: 1.15rem;
+        font-weight: 780;
+        letter-spacing: -0.06em;
       }
 
       .brand-mark {
         display: grid;
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
         place-items: center;
-        border-radius: 10px;
-        background: var(--green);
-        color: white;
-        font-size: 0.9rem;
+        border-radius: 11px;
+        background: var(--lime);
+        color: #141611;
+        font-size: 1rem;
+        font-weight: 900;
+        letter-spacing: -0.1em;
+      }
+
+      .brand-dot {
+        color: var(--lime);
       }
 
       nav {
         display: flex;
         align-items: center;
-        gap: 30px;
+        gap: 28px;
         color: var(--muted);
         font-size: 0.9rem;
-      }
-
-      nav a:hover,
-      nav a:focus-visible {
-        color: var(--green);
       }
 
       .button {
@@ -86,129 +111,259 @@
         min-height: 48px;
         align-items: center;
         justify-content: center;
-        padding: 0 22px;
-        border: 0;
-        border-radius: 999px;
-        background: var(--green);
-        color: white;
-        font: inherit;
+        padding: 0 21px;
+        border: 1px solid var(--lime);
+        border-radius: 8px;
+        background: var(--lime);
+        color: #141611;
         font-size: 0.92rem;
-        font-weight: 650;
+        font-weight: 750;
         transition: transform 160ms ease, background 160ms ease;
       }
 
       .button:hover {
         transform: translateY(-2px);
-        background: #194b39;
+        background: #e2ffad;
+        color: #141611;
       }
 
-      .button:focus-visible,
-      a:focus-visible {
-        outline: 3px solid #86a96a;
-        outline-offset: 4px;
+      .button-secondary {
+        border-color: var(--line);
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button-secondary:hover {
+        border-color: var(--lime);
+        background: rgb(211 255 114 / 8%);
+        color: var(--lime);
       }
 
       .hero {
         display: grid;
-        min-height: 600px;
+        min-height: 650px;
         grid-template-columns: 1.05fr 0.95fr;
         align-items: center;
         gap: 64px;
-        padding: 72px 0 96px;
+        padding-top: 65px;
+        padding-bottom: 90px;
       }
 
       .eyebrow {
-        margin: 0 0 20px;
-        color: var(--green);
-        font-size: 0.77rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 22px;
+        color: var(--lime);
+        font-size: 0.78rem;
         font-weight: 750;
-        letter-spacing: 0.15em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--pink);
+        box-shadow: 0 0 15px rgb(255 107 138 / 70%);
       }
 
       h1,
       h2,
+      h3,
       p {
         margin-top: 0;
       }
 
       h1 {
-        max-width: 620px;
-        margin-bottom: 22px;
-        font-size: clamp(3.2rem, 7vw, 5.8rem);
-        font-weight: 650;
-        letter-spacing: -0.075em;
-        line-height: 0.99;
+        max-width: 650px;
+        margin-bottom: 23px;
+        font-size: clamp(3.6rem, 7.2vw, 6.4rem);
+        font-weight: 780;
+        letter-spacing: -0.085em;
+        line-height: 0.95;
       }
 
       h1 span {
-        color: var(--green);
+        color: var(--lime);
       }
 
       .intro {
-        max-width: 490px;
+        max-width: 510px;
         margin-bottom: 30px;
         color: var(--muted);
-        font-size: 1.1rem;
+        font-size: 1.12rem;
       }
 
-      .hero-art {
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .microcopy {
+        margin: 16px 0 0;
+        color: #858b82;
+        font-size: 0.8rem;
+      }
+
+      .preview {
         position: relative;
-        display: grid;
-        min-height: 420px;
+        min-height: 425px;
         overflow: hidden;
-        place-items: center;
-        border-radius: 34px;
-        background: #e8eddf;
+        border: 1px solid #343832;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at 82% 18%, rgb(211 255 114 / 13%), transparent 32%),
+          linear-gradient(145deg, #1d211c, #141613 70%);
+        box-shadow: 0 26px 90px rgb(0 0 0 / 28%);
       }
 
-      .sun {
+      .preview::before,
+      .preview::after {
         position: absolute;
-        top: 52px;
-        right: 56px;
-        width: 92px;
-        height: 92px;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgb(211 255 114 / 15%);
         border-radius: 50%;
-        background: #e5b967;
+        content: "";
       }
 
-      .hill {
-        position: absolute;
-        right: -14%;
-        bottom: -31%;
-        left: -14%;
-        height: 68%;
-        border-radius: 50% 50% 0 0;
-        background: #77957a;
-        transform: rotate(-8deg);
+      .preview::before {
+        top: -150px;
+        right: -80px;
       }
 
-      .hill-back {
-        bottom: -40%;
-        left: -30%;
-        background: #b6c89e;
-        transform: rotate(12deg);
+      .preview::after {
+        top: -118px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
       }
 
-      .art-note {
-        position: absolute;
-        z-index: 1;
-        right: 28px;
-        bottom: 26px;
-        max-width: 190px;
-        padding: 14px 17px;
-        border: 1px solid rgb(255 255 255 / 65%);
-        border-radius: 15px;
-        background: rgb(255 255 255 / 78%);
+      .preview-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .preview-brand {
         color: var(--ink);
-        font-size: 0.84rem;
-        line-height: 1.45;
-        backdrop-filter: blur(8px);
+        font-weight: 720;
+      }
+
+      .preview-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--lime);
+        font-size: 0.76rem;
+      }
+
+      .preview-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 16px;
+        padding: 30px 26px;
+      }
+
+      .preview-label {
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .profile-row,
+      .endpoint-row {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgb(255 255 255 / 3%);
+      }
+
+      .avatar {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), #9d5be6);
+        color: white;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .profile-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .profile-handle {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .connected {
+        margin-left: auto;
+        color: var(--lime);
+        font-size: 0.74rem;
+      }
+
+      .endpoint-row {
+        min-height: 60px;
+        justify-content: space-between;
+        color: #c1c6be;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+      }
+
+      .endpoint-lock {
+        color: var(--cyan);
+        font-family: inherit;
+      }
+
+      .preview-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 4px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .preview-footer strong {
+        color: var(--lime);
+        font-weight: 650;
       }
 
       .section {
-        padding: 84px 0 100px;
-        border-top: 1px solid #e3e7dd;
+        padding: 92px 0;
+        border-top: 1px solid rgb(255 255 255 / 8%);
+      }
+
+      .section-kicker {
+        margin-bottom: 13px;
+        color: var(--lime);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
 
       .section-heading {
@@ -216,109 +371,198 @@
         align-items: end;
         justify-content: space-between;
         gap: 32px;
-        margin-bottom: 38px;
+        margin-bottom: 40px;
       }
 
       h2 {
-        max-width: 510px;
+        max-width: 650px;
         margin-bottom: 0;
-        font-size: clamp(2.1rem, 4vw, 3.2rem);
-        font-weight: 620;
-        letter-spacing: -0.06em;
-        line-height: 1.08;
+        font-size: clamp(2.4rem, 4.7vw, 4.2rem);
+        font-weight: 740;
+        letter-spacing: -0.075em;
+        line-height: 1.02;
       }
 
-      .section-heading p {
-        max-width: 330px;
+      .section-heading > p {
+        max-width: 350px;
         margin-bottom: 4px;
         color: var(--muted);
       }
 
-      .cards {
+      .feature-grid,
+      .steps {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
+        gap: 16px;
       }
 
-      .card {
-        min-height: 220px;
-        padding: 28px;
-        border: 1px solid #e3e7dd;
-        border-radius: 22px;
-        background: #fff;
+      .feature,
+      .step {
+        min-height: 230px;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
       }
 
-      .card-number {
-        display: inline-grid;
-        width: 36px;
-        height: 36px;
-        margin-bottom: 30px;
+      .feature-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 33px;
         place-items: center;
-        border-radius: 50%;
-        background: var(--lime);
-        color: var(--green);
-        font-size: 0.83rem;
-        font-weight: 700;
+        border-radius: 12px;
+        background: rgb(211 255 114 / 12%);
+        color: var(--lime);
+        font-size: 1.1rem;
+        font-weight: 800;
       }
 
-      .card h3 {
-        margin: 0 0 8px;
+      .feature h3,
+      .step h3 {
+        margin-bottom: 9px;
         font-size: 1.15rem;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.035em;
       }
 
-      .card p {
+      .feature p,
+      .step p {
         margin-bottom: 0;
         color: var(--muted);
-        font-size: 0.94rem;
+        font-size: 0.92rem;
       }
 
-      .closing {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-        margin-bottom: 70px;
-        padding: 42px;
-        border-radius: 26px;
-        background: var(--green);
-        color: white;
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      .closing h2 {
-        max-width: 540px;
+      .step {
+        min-height: 195px;
+        background: transparent;
       }
 
-      .closing .button {
-        flex: 0 0 auto;
-        background: var(--lime);
+      .step-number {
+        display: block;
+        margin-bottom: 25px;
+        color: var(--lime);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .notice {
+        margin-top: 24px;
+        padding: 18px 20px;
+        border-left: 3px solid var(--cyan);
+        background: rgb(98 229 219 / 6%);
+        color: #c1c9c4;
+        font-size: 0.88rem;
+      }
+
+      .notice strong {
         color: var(--ink);
       }
 
-      .closing .button:hover {
-        background: #e4f5b5;
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        margin: 0 auto 92px;
+        padding: 42px;
+        border: 1px solid rgb(211 255 114 / 35%);
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 90% 50%, rgb(211 255 114 / 12%), transparent 35%),
+          var(--panel);
+      }
+
+      .cta h2 {
+        max-width: 620px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+
+      .legal {
+        border-top: 1px solid rgb(255 255 255 / 8%);
+        padding: 86px 0;
+      }
+
+      .legal + .legal {
+        padding-top: 0;
+      }
+
+      .legal-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 36px;
+      }
+
+      .legal-header h2 {
+        font-size: clamp(2.4rem, 4vw, 3.5rem);
+      }
+
+      .legal-date {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .legal-copy {
+        max-width: 850px;
+      }
+
+      .legal-copy h3 {
+        margin: 30px 0 8px;
+        font-size: 1.08rem;
+        letter-spacing: -0.025em;
+      }
+
+      .legal-copy p,
+      .legal-copy li {
+        color: #bdc2ba;
+        font-size: 0.92rem;
+      }
+
+      .legal-copy ul {
+        padding-left: 22px;
+      }
+
+      .draft {
+        margin: 0 0 26px;
+        padding: 16px 18px;
+        border: 1px solid rgb(255 107 138 / 35%);
+        border-radius: 10px;
+        background: rgb(255 107 138 / 7%);
+        color: #ffd2dc;
+        font-size: 0.85rem;
       }
 
       footer {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        padding: 24px 0 30px;
-        border-top: 1px solid #e3e7dd;
+        gap: 24px;
+        padding: 25px 0 34px;
+        border-top: 1px solid rgb(255 255 255 / 8%);
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
-      @media (max-width: 760px) {
-        .wrap {
-          width: min(100% - 36px, 560px);
-        }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
 
-        header {
-          padding: 20px 0;
+      @media (max-width: 800px) {
+        .wrap {
+          width: min(100% - 36px, 620px);
         }
 
         nav {
-          gap: 16px;
+          gap: 15px;
         }
 
         nav a:not(.button) {
@@ -328,43 +572,61 @@
         .hero {
           min-height: auto;
           grid-template-columns: 1fr;
-          gap: 38px;
-          padding: 70px 0 76px;
+          gap: 42px;
+          padding-top: 76px;
+          padding-bottom: 75px;
         }
 
         h1 {
-          font-size: clamp(3.2rem, 15vw, 5rem);
+          font-size: clamp(3.6rem, 14vw, 5.7rem);
         }
 
-        .hero-art {
-          min-height: 330px;
+        .preview {
+          min-height: 395px;
         }
 
         .section {
-          padding: 64px 0 76px;
+          padding: 70px 0;
         }
 
         .section-heading,
-        .closing {
+        .legal-header,
+        .cta {
           align-items: flex-start;
           flex-direction: column;
         }
 
-        .cards {
+        .feature-grid,
+        .steps {
           grid-template-columns: 1fr;
         }
 
-        .card {
+        .feature,
+        .step {
           min-height: auto;
         }
 
-        .card-number {
+        .feature-icon,
+        .step-number {
           margin-bottom: 20px;
         }
 
-        .closing {
-          margin-bottom: 48px;
+        .cta {
+          margin-bottom: 70px;
           padding: 30px;
+        }
+
+        .legal {
+          padding: 68px 0;
+        }
+
+        .legal + .legal {
+          padding-top: 0;
+        }
+
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
         }
       }
 
@@ -382,74 +644,239 @@
     </style>
   </head>
   <body>
-    <header class="wrap">
-      <a class="brand" href="#" aria-label="Good Things home">
-        <span class="brand-mark" aria-hidden="true">g</span>
-        Good Things
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#approach">Our approach</a>
-        <a class="button" href="#get-started">Get started</a>
-      </nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="OBS.C home">
+          <span class="brand-mark" aria-hidden="true">C.</span>
+          OBS<span class="brand-dot">.</span>C
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#terms">Terms</a>
+          <a href="#privacy">Privacy</a>
+          <a class="button" href="#how-it-works">Connect OBS</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
-      <section class="hero wrap" id="about">
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">A little more intentional</p>
-          <h1>Make room for <span>what matters.</span></h1>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> OBS to TikTok LIVE</p>
+          <h1 id="hero-title">Your OBS.<br><span>Your TikTok LIVE.</span></h1>
           <p class="intro">
-            Good things happen when you slow down, find your focus, and make space for the ideas you care about.
+            OBS.C helps you connect your OBS setup to your TikTok account. Keep your profile details and LIVE RTMP destination together in one focused workflow.
           </p>
-          <a class="button" href="#approach">Find your starting point</a>
+          <div class="hero-actions">
+            <a class="button" href="#how-it-works">See how it works <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button button-secondary" href="#privacy">How your data is used</a>
+          </div>
+          <p class="microcopy">Made for creators who stream with OBS and TikTok LIVE.</p>
         </div>
-        <div class="hero-art" role="img" aria-label="Abstract rolling green hills under a warm sun">
-          <div class="sun"></div>
-          <div class="hill hill-back"></div>
-          <div class="hill"></div>
-          <p class="art-note">Take a breath.<br>Start where you are.</p>
+
+        <div class="preview" role="img" aria-label="Illustration of an OBS.C panel showing a connected TikTok profile and RTMP stream destination">
+          <div class="preview-top">
+            <span class="preview-brand">OBS.C <span aria-hidden="true">/</span> Connection</span>
+            <span class="preview-status"><span class="live-dot" aria-hidden="true"></span> Ready to configure</span>
+          </div>
+          <div class="preview-content">
+            <div>
+              <p class="preview-label">TikTok profile</p>
+              <div class="profile-row">
+                <span class="avatar" aria-hidden="true">LIVE</span>
+                <div>
+                  <div class="profile-name">Your creator profile</div>
+                  <div class="profile-handle">Profile details in your OBS plugin</div>
+                </div>
+                <span class="connected">Selected</span>
+              </div>
+            </div>
+            <div>
+              <p class="preview-label">LIVE stream destination</p>
+              <div class="endpoint-row">
+                <span>RTMP endpoint + stream key</span>
+                <span class="endpoint-lock" aria-hidden="true">●●●</span>
+              </div>
+            </div>
+            <div class="preview-footer">
+              <span>Configured for your broadcast</span>
+              <strong>OBS → TikTok LIVE</strong>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="approach">
+      <section class="section" aria-labelledby="features-title">
         <div class="wrap">
           <div class="section-heading">
-            <h2>Small steps can make a meaningful difference.</h2>
-            <p>A simple approach to bringing a little more intention into your everyday.</p>
+            <div>
+              <p class="section-kicker">One clear connection</p>
+              <h2 id="features-title">Go live from the setup you already know.</h2>
+            </div>
+            <p>OBS.C is focused on connecting OBS with TikTok LIVE—so you can spend less time switching between setup steps.</p>
           </div>
-          <div class="cards">
-            <article class="card">
-              <span class="card-number">01</span>
-              <h3>Pause for a moment</h3>
-              <p>Get some distance from the noise and notice what has your attention.</p>
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">01</span>
+              <h3>Your TikTok profile</h3>
+              <p>Keep the relevant TikTok profile details available in the OBS.C plugin for your streaming setup.</p>
             </article>
-            <article class="card">
-              <span class="card-number">02</span>
-              <h3>Choose what matters</h3>
-              <p>Decide what deserves your energy. It doesn't have to be everything.</p>
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">02</span>
+              <h3>RTMP stream destination</h3>
+              <p>Use your TikTok LIVE RTMP endpoint and stream key to configure where OBS sends your stream.</p>
             </article>
-            <article class="card">
-              <span class="card-number">03</span>
-              <h3>Take one small step</h3>
-              <p>Make a start that feels doable, then build from there at your own pace.</p>
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">03</span>
+              <h3>Built around OBS</h3>
+              <p>Connect your creator account and streaming destination as part of your OBS workflow.</p>
             </article>
+          </div>
+          <p class="notice"><strong>Keep your stream key private.</strong> Anyone with access to a valid stream key may be able to broadcast to your TikTok LIVE destination. Never share it publicly.</p>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works" aria-labelledby="steps-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">How it works</p>
+              <h2 id="steps-title">From profile to stream in three steps.</h2>
+            </div>
+            <p>Use an account and LIVE destination that you are authorized to access.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">STEP 01</span>
+              <h3>Choose your profile</h3>
+              <p>Use the TikTok profile details shown in the OBS.C plugin to confirm the account you intend to stream from.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">STEP 02</span>
+              <h3>Set your LIVE destination</h3>
+              <p>Provide the TikTok LIVE RTMP endpoint and stream key through the plugin's streaming setup.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">STEP 03</span>
+              <h3>Configure OBS and go live</h3>
+              <p>Check your settings in OBS, then start your broadcast when you are ready.</p>
+            </article>
+          </div>
+          <p class="notice"><strong>Availability note:</strong> TikTok LIVE access and RTMP credentials are controlled by TikTok and may depend on your account, location, and TikTok's current requirements. OBS.C does not guarantee account eligibility or uninterrupted service.</p>
+        </div>
+      </section>
+
+      <section class="wrap cta" aria-labelledby="cta-title">
+        <div>
+          <p class="section-kicker">Ready when you are</p>
+          <h2 id="cta-title">Bring your OBS setup to TikTok LIVE.</h2>
+        </div>
+        <a class="button" href="#how-it-works">Explore the connection <span aria-hidden="true">&nbsp;↗</span></a>
+      </section>
+
+      <section class="legal" id="terms" aria-labelledby="terms-title">
+        <div class="wrap">
+          <div class="legal-header">
+            <div>
+              <p class="section-kicker">Legal</p>
+              <h2 id="terms-title">Terms of Service</h2>
+            </div>
+            <p class="legal-date">Effective date: [ADD EFFECTIVE DATE]</p>
+          </div>
+          <div class="legal-copy">
+            <p class="draft"><strong>Publication checklist:</strong> This draft needs the service operator's legal name, contact details, effective date, and governing-law jurisdiction before publication. Review it for the actual OBS.C service and applicable law.</p>
+
+            <h3>1. About these terms</h3>
+            <p>These Terms of Service (“Terms”) apply to your access to and use of OBS.C, including its website and OBS plugin or related connection features (“Service”). The Service is operated by <strong>[OPERATOR LEGAL NAME]</strong> (“OBS.C,” “we,” “us,” or “our”). By using the Service, you agree to these Terms. If you do not agree, do not use it.</p>
+
+            <h3>2. What the Service does</h3>
+            <p>OBS.C is intended to help you use OBS with a TikTok account and TikTok LIVE streaming destination. The Service may work with TikTok profile details and an RTMP endpoint and stream key that you provide or make available in the plugin. Features may change, be unavailable, or be discontinued.</p>
+
+            <h3>3. Your accounts and credentials</h3>
+            <p>You are responsible for your OBS and TikTok accounts, the accuracy of the information you provide, and keeping your credentials and stream keys secure. Use only accounts and stream destinations you are authorized to access. You are responsible for activity carried out using your credentials. Revoke or replace a stream key if you believe it has been exposed.</p>
+
+            <h3>4. Acceptable use</h3>
+            <p>You agree not to misuse the Service, interfere with its operation, attempt unauthorized access, or use it to violate another person's rights or any applicable law. You must also follow TikTok's terms, policies, and LIVE requirements, and OBS's applicable terms and license.</p>
+
+            <h3>5. Third-party services</h3>
+            <p>TikTok and OBS are independent third parties. Your use of their services is governed by their own terms and policies. OBS.C does not control and is not responsible for third-party services, account eligibility, access to LIVE features, or changes to their systems. <strong>OBS.C is not affiliated with, endorsed by, or sponsored by TikTok or OBS.</strong></p>
+
+            <h3>6. Availability and disclaimers</h3>
+            <p>The Service is provided on an “as is” and “as available” basis to the extent permitted by law. We do not promise that it will be uninterrupted, error-free, secure, or compatible with every setup. You are responsible for checking your broadcast configuration before going live and for maintaining your own backups and alternative streaming arrangements.</p>
+
+            <h3>7. Liability</h3>
+            <p>To the extent permitted by applicable law, OBS.C and its operator will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of data, revenue, audience access, or broadcasts arising from use of the Service. Nothing in these Terms limits liability that cannot legally be limited.</p>
+
+            <h3>8. Suspension and termination</h3>
+            <p>You may stop using the Service at any time. We may suspend or discontinue access where reasonably necessary to protect the Service or others, comply with law, or address misuse. Where appropriate and practicable, we will provide notice.</p>
+
+            <h3>9. Changes and governing law</h3>
+            <p>We may update these Terms by posting a revised version with a new effective date. Continued use after an update means you accept the revised Terms. These Terms are governed by the laws of <strong>[ADD GOVERNING-LAW JURISDICTION]</strong>, without regard to conflict-of-law rules, except where applicable law requires otherwise.</p>
+
+            <h3>10. Contact</h3>
+            <p>Questions about these Terms: <strong>[ADD SERVICE CONTACT EMAIL]</strong>.</p>
           </div>
         </div>
       </section>
 
-      <section class="wrap closing" id="get-started">
-        <h2>Your next good thing can start right here.</h2>
-        <a class="button" href="mailto:hello@goodthings.example">Say hello</a>
+      <section class="legal" id="privacy" aria-labelledby="privacy-title">
+        <div class="wrap">
+          <div class="legal-header">
+            <div>
+              <p class="section-kicker">Your information</p>
+              <h2 id="privacy-title">Privacy Policy</h2>
+            </div>
+            <p class="legal-date">Effective date: [ADD EFFECTIVE DATE]</p>
+          </div>
+          <div class="legal-copy">
+            <p class="draft"><strong>Publication checklist:</strong> The Service's storage, retention, access, and third-party data flows have not been specified. Confirm the plugin and backend behavior, complete the marked details below, and have this policy reviewed before publication.</p>
+
+            <h3>1. Who is responsible</h3>
+            <p>This policy describes how <strong>[OPERATOR LEGAL NAME]</strong> (“OBS.C,” “we,” “us,” or “our”) handles information when you use the OBS.C website and OBS plugin or connection features (“Service”). Privacy questions and requests can be sent to <strong>[ADD PRIVACY CONTACT EMAIL]</strong>.</p>
+
+            <h3>2. Information used by the Service</h3>
+            <p>To provide the OBS-to-TikTok LIVE connection workflow, the OBS.C plugin may use:</p>
+            <ul>
+              <li><strong>TikTok profile details</strong> made available to or entered in the plugin, to identify or display the profile you intend to use.</li>
+              <li><strong>TikTok LIVE RTMP endpoint and stream key</strong>, to configure the destination to which OBS sends your broadcast.</li>
+              <li><strong>Technical information</strong> such as basic diagnostic or usage data, if collected by the plugin or website. <strong>[CONFIRM WHETHER THIS IS COLLECTED AND LIST THE DATA]</strong></li>
+            </ul>
+
+            <h3>3. How information is used and handled</h3>
+            <p>Profile details and stream connection information are used to provide the plugin's profile and RTMP configuration features. A stream key is sensitive: treat it as a credential and do not share it. The exact locations where this information is processed or stored, who can access it, whether it is transmitted to OBS.C-operated servers, and how long it is retained must be described here before publication: <strong>[DOCUMENT ON-DEVICE / SERVER PROCESSING, ACCESS, RETENTION, AND DELETION]</strong>.</p>
+
+            <h3>4. Sharing and third parties</h3>
+            <p>Describe any service providers or other parties that receive information, the purpose of sharing, and applicable safeguards here: <strong>[LIST RECIPIENTS AND DATA SHARED, OR CONFIRM NONE]</strong>. TikTok and OBS operate their own services under their own privacy policies; their handling of information is outside OBS.C's control.</p>
+
+            <h3>5. Security and retention</h3>
+            <p>We will describe the security measures used to protect personal information and stream credentials, and the criteria or time periods used to retain and delete them, once verified: <strong>[ADD ACCURATE SECURITY AND RETENTION DETAILS]</strong>. No method of transmission or storage can be guaranteed completely secure. If a stream key may have been exposed, rotate it through the service that issued it.</p>
+
+            <h3>6. Your choices and privacy rights</h3>
+            <p>You may stop using the Service and can manage TikTok permissions through TikTok's available account controls. Depending on where you live, you may have rights to access, correct, delete, or restrict certain personal information. To make a request, contact <strong>[ADD PRIVACY CONTACT EMAIL]</strong>. We may need to verify your request and may retain information where required by law.</p>
+
+            <h3>7. Children</h3>
+            <p>The Service is not directed to children who are below the minimum age allowed to use the Service under applicable law or TikTok's rules. If you believe a child has provided personal information to OBS.C, contact us at <strong>[ADD PRIVACY CONTACT EMAIL]</strong>.</p>
+
+            <h3>8. International processing and policy changes</h3>
+            <p>If information is processed or stored in other countries, describe those locations and any applicable transfer safeguards here: <strong>[CONFIRM INTERNATIONAL PROCESSING AND ADD DETAILS]</strong>. We may update this policy as the Service changes. We will post the revised policy and update its effective date.</p>
+
+            <h3>9. Contact</h3>
+            <p>For privacy questions or requests, contact <strong>[ADD PRIVACY CONTACT EMAIL]</strong>.</p>
+          </div>
+        </div>
       </section>
     </main>
 
     <footer class="wrap">
-      <a class="brand" href="#" aria-label="Good Things home">
-        <span class="brand-mark" aria-hidden="true">g</span>
-        Good Things
+      <a class="brand" href="#top" aria-label="OBS.C home">
+        <span class="brand-mark" aria-hidden="true">C.</span>
+        OBS<span class="brand-dot">.</span>C
       </a>
-      <span>Made for a more thoughtful day.</span>
+      <span>Independent tool for OBS and TikTok LIVE creators.</span>
+      <div class="footer-links">
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
     </footer>
   </body>
 </html>
